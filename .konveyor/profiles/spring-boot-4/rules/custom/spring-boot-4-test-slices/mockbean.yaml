@@ -1,0 +1,40 @@
+- ruleID: test-mockbean-00010
+  description: "@MockBean removed in favor of @MockitoBean (test sources)"
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/source=spring-boot
+    - konveyor.io/target=spring-boot4
+    - konveyor.io/target=spring-boot
+  message: |-
+    `@MockBean`, deprecated since Spring Boot 3.4, has been removed in Spring Boot 4.
+    Use `@MockitoBean` from the Spring Framework test context instead.
+
+    The upstream rule `test-annotation-00030` describes the same change, but it relies on
+    Konveyor's Java code search, which skips test sources. This rule matches the import line.
+
+    ### Before
+
+    ```java
+    import org.springframework.boot.test.mock.mockito.MockBean;
+
+    @MockBean
+    private OwnerRepository owners;
+    ```
+
+    ### After
+
+    ```java
+    import org.springframework.test.context.bean.override.mockito.MockitoBean;
+
+    @MockitoBean
+    private OwnerRepository owners;
+    ```
+  links:
+    - url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
+      title: Spring Boot 4.0 Migration Guide
+  when:
+    builtin.filecontent:
+      pattern: 'import\s+org\.springframework\.boot\.test\.mock\.mockito\.MockBean;'
+      filePattern: '.*\.java'

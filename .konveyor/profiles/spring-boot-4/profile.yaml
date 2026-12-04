@@ -6,7 +6,10 @@ spec:
   # spring-boot4 / spring-framework7 are not offered in the target dropdown of
   # extension v0.8.x because they are not part of the bundled rulesets.
   labelSelector: "(konveyor.io/target=spring-boot4 || konveyor.io/target=spring-framework7) || (discovery)"
-  useDefaultRules: true
+  # Only the rules below. The bundled Spring Boot 2 -> 3 rules carry the label
+  # konveyor.io/target=spring-boot3+, which also matches spring-boot4, and would
+  # report findings that do not apply to an application already on Spring Boot 3.
+  useDefaultRules: false
   # Paths are resolved relative to this profile directory.
   customRules:
     - rules/upstream/spring-boot-4

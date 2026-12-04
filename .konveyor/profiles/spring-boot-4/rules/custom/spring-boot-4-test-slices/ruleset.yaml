@@ -1,2 +1,2 @@
 name: spring-boot-4-test-slices
-description: Supplementary rules for Spring Boot 3.x to 4.0 covering test slice annotations that moved to technology-specific test modules (not covered by the upstream spring-boot-4 ruleset)
+description: Supplementary rules for Spring Boot 3.x to 4.0 test code. Covers test slice annotations that moved to technology-specific test modules (not covered by the upstream spring-boot-4 ruleset) and @MockBean in test sources. Each rule also matches the import line as text, because Konveyor's Java code search skips test sources.

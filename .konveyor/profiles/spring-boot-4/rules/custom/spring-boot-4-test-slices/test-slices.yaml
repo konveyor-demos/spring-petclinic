@@ -39,9 +39,15 @@
     - url: https://docs.spring.io/spring-boot/api/java/org/springframework/boot/webmvc/test/autoconfigure/package-summary.html
       title: org.springframework.boot.webmvc.test.autoconfigure (API)
   when:
-    java.referenced:
-      pattern: org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest
-      location: ANNOTATION
+    or:
+      - java.referenced:
+          pattern: org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest
+          location: ANNOTATION
+      # Konveyor's Java code search skips test sources (src/test/java),
+      # so also match the import line with a plain text search.
+      - builtin.filecontent:
+          pattern: 'import\s+org\.springframework\.boot\.test\.autoconfigure\.web\.servlet\.WebMvcTest;'
+          filePattern: '.*\.java'
 - ruleID: test-slices-00020
   description: "@AutoConfigureMockMvc moved to the spring-boot-webmvc-test module"
   category: mandatory
@@ -74,9 +80,15 @@
     - url: https://docs.spring.io/spring-boot/api/java/org/springframework/boot/webmvc/test/autoconfigure/package-summary.html
       title: org.springframework.boot.webmvc.test.autoconfigure (API)
   when:
-    java.referenced:
-      pattern: org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc
-      location: ANNOTATION
+    or:
+      - java.referenced:
+          pattern: org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc
+          location: ANNOTATION
+      # Konveyor's Java code search skips test sources (src/test/java),
+      # so also match the import line with a plain text search.
+      - builtin.filecontent:
+          pattern: 'import\s+org\.springframework\.boot\.test\.autoconfigure\.web\.servlet\.AutoConfigureMockMvc;'
+          filePattern: '.*\.java'
 - ruleID: test-slices-00030
   description: "@DataJpaTest moved to the spring-boot-data-jpa-test module"
   category: mandatory
@@ -117,9 +129,15 @@
     - url: https://docs.spring.io/spring-boot/api/java/org/springframework/boot/data/jpa/test/autoconfigure/package-summary.html
       title: org.springframework.boot.data.jpa.test.autoconfigure (API)
   when:
-    java.referenced:
-      pattern: org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest
-      location: ANNOTATION
+    or:
+      - java.referenced:
+          pattern: org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest
+          location: ANNOTATION
+      # Konveyor's Java code search skips test sources (src/test/java),
+      # so also match the import line with a plain text search.
+      - builtin.filecontent:
+          pattern: 'import\s+org\.springframework\.boot\.test\.autoconfigure\.orm\.jpa\.DataJpaTest;'
+          filePattern: '.*\.java'
 - ruleID: test-slices-00040
   description: "@AutoConfigureTestDatabase moved to the spring-boot-jdbc-test module"
   category: mandatory
@@ -156,6 +174,12 @@
     - url: https://docs.spring.io/spring-boot/api/java/org/springframework/boot/jdbc/test/autoconfigure/package-summary.html
       title: org.springframework.boot.jdbc.test.autoconfigure (API)
   when:
-    java.referenced:
-      pattern: org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase
-      location: ANNOTATION
+    or:
+      - java.referenced:
+          pattern: org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase
+          location: ANNOTATION
+      # Konveyor's Java code search skips test sources (src/test/java),
+      # so also match the import line with a plain text search.
+      - builtin.filecontent:
+          pattern: 'import\s+org\.springframework\.boot\.test\.autoconfigure\.jdbc\.AutoConfigureTestDatabase;'
+          filePattern: '.*\.java'

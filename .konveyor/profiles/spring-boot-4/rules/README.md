@@ -32,3 +32,15 @@ so the build breaks after upgrading the parent POM:
 | `o.s.b.test.autoconfigure.jdbc.AutoConfigureTestDatabase` | `o.s.b.jdbc.test.autoconfigure.AutoConfigureTestDatabase` | via `spring-boot-starter-data-jpa-test` |
 
 New packages verified against the Spring Boot API docs (4.1.x).
+
+`mockbean.yaml` adds the `@MockBean` -> `@MockitoBean` change for test sources. The upstream
+rule `test-annotation-00030` describes it as well, but it cannot match there (see below).
+
+### Why the rules also search text
+
+Konveyor's Java code search (`java.referenced`) runs inside the Java language server via the
+java-analyzer-bundle, which builds its search scope with
+`SearchEngine.createJavaSearchScope(true, ...)`. The first argument is `excludeTestCode`, so
+test sources such as `src/test/java` are never searched. Each custom rule therefore combines
+the `java.referenced` condition with a `builtin.filecontent` match on the import line
+(`or:`). The text search covers all files, including tests.
